@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Add Movie{% endblock %}
+{% block content %}
+<div class="content">
+    <h1 class="heading">Add a Movie</h1>
+    <form action="" method="POST">
+        <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+        <input style="text-align:center; padding: 12px; border-radius:6px; border: none; margin: 100px auto;" name="movie-name" type="text" placeholder="Enter the Movie Name">
+        				<button style="margin-top:10px; border-radius:5px; background-color: #1a57e6; cursor:pointer;" type="submit" class="submit-button">Submit</button>
+    </form>
+</div>
+{% endblock %}
