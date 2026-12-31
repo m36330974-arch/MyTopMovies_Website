@@ -8,18 +8,19 @@ from wtforms import StringField, SubmitField
 from wtforms.fields.numeric import FloatField
 from wtforms.validators import DataRequired
 import requests , json
+import os
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+app.config['SECRET_KEY'] = os.getenv('FLASK_KEY')
 Bootstrap5(app)
 csrf = CSRFProtect(app)
-api_key = "5e73d5e0"
+api_key = os.getenv('MOVIES_API')
 
 
 class Base(DeclarativeBase):
     pass
 
-app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///new-movies.db"
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('MOVIES_SQL_KEY')
 db = SQLAlchemy(model_class=Base)
 db.init_app(app)
 class TopMovies(db.Model):
