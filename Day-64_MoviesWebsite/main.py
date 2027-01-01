@@ -33,8 +33,8 @@ class TopMovies(db.Model):
     ranking : Mapped[int] = mapped_column(Integer , nullable=False , unique=True)
     img_url : Mapped[str] = mapped_column(String(300) , nullable=False)
 
-# with app.app_context():
-#     db.create_all()
+with app.app_context():
+    db.create_all()
 
 all_titles = ["Inception","Dhurandhar 2","The Dark Knight","Rang De Basanti","Phir Hera Pheri","Kal Ho Naa Ho","3 Idiots","Interstellar"
               ,"Baahubali 2","Krantiveer"]
